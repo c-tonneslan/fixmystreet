@@ -180,6 +180,7 @@ FixMyStreet::override_config {
 }, sub {
     my $staffuser = $mech->create_user_ok('counciluser@example.com', name => 'Council User',
         from_body => $body, password => 'password');
+    $staffuser->user_body_permissions->create({ body => $body, permission_type => 'view_dashboard' });
     $mech->log_in_ok( $staffuser->email );
 
     subtest 'Dashboard includes parishes' => sub {

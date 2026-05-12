@@ -27,6 +27,7 @@
         - List categories that prevent reporting.
         - Show report search on the admin summary page for staff with `user_edit`. #5903
         - Population lookup size for radius alert can be configured per cobrand
+        - Require view dashboard permission in order to view the dashboard
     - Development improvements
         - More logging when `page_error` is called, to aid troubleshooting. #5279
         - Docker changes needed for systemd to work. #5257

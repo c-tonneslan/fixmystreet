@@ -41,12 +41,19 @@ for my $contact ( @cats ) {
 
 my $superuser = $mech->create_user_ok('superuser@example.com', name => 'Super User', is_superuser => 1);
 my $counciluser = $mech->create_user_ok('counciluser@example.com', name => 'Council User', from_body => $body);
+my $nondashboard_counciluser = $mech->create_user_ok('nondashboard_counciluser@example.com', name => 'Other Council User', from_body => $body);
 my $role = FixMyStreet::DB->resultset("Role")->create({
     body => $body,
     name => 'Role A',
-    permissions => ['report_inspect', 'planned_reports'],
+    permissions => ['report_inspect', 'planned_reports', 'view_dashboard'],
 });
 $counciluser->add_to_roles($role);
+my $role_b = FixMyStreet::DB->resultset("Role")->create({
+    body => $body,
+    name => 'Role B',
+    permissions => ['report_inspect', 'planned_reports'],
+});
+$nondashboard_counciluser->add_to_roles($role_b);
 my $normaluser = $mech->create_user_ok('normaluser@example.com', name => 'Normal User');
 
 my $body_id = $body->id;
@@ -114,6 +121,12 @@ FixMyStreet::override_config {
         $mech->log_in_ok( $normaluser->email );
         $mech->get('/dashboard');
         is $mech->status, '404', 'If not council user get 404';
+    };
+
+    subtest 'non dashboard council user, 404' => sub {
+        $mech->log_in_ok( $nondashboard_counciluser->email );
+        $mech->get('/dashboard');
+        is $mech->status, '404', 'If council but no dashboard permission user get 404';
     };
 
     subtest 'superuser, body list' => sub {

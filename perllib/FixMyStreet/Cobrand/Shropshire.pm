@@ -120,6 +120,23 @@ sub staff_ignore_form_disable_form {
         && $c->user->belongs_to_body( $self->body->id );
 }
 
+=head2 updates_disallowed_for_user
+
+Users in the Councillor role should not be able to update
+reports even though they are body members
+
+=cut
+
+sub updates_disallowed_for_user {
+    my ($self, $user) = @_;
+
+    my $role = FixMyStreet::DB->resultset("Role")->search({
+       'name' => 'Shropshire Councillor'
+    }, { 'join' => 'user_roles', 'where' => { 'user_id' => $user } });
+
+    return $role == 1;
+}
+
 =head2 open311_contact_meta_override
 
 One field we pull from Confirm is for an 'Abandoned since' date. We want

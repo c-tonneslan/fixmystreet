@@ -128,8 +128,9 @@ reports even though they are body members
 =cut
 
 sub updates_disallowed_for_user {
-    my ($self, $user) = @_;
+    my ($self, $user, $from_body) = @_;
 
+    return unless $from_body;
     my $role = FixMyStreet::DB->resultset("Role")->search({
        'name' => 'Shropshire Councillor'
     }, { 'join' => 'user_roles', 'where' => { 'user_id' => $user } });

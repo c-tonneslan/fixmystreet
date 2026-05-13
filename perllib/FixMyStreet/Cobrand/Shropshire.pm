@@ -131,11 +131,9 @@ sub updates_disallowed_for_user {
     my ($self, $user, $from_body) = @_;
 
     return unless $from_body;
-    my $role = FixMyStreet::DB->resultset("Role")->search({
-       'name' => 'Shropshire Councillor'
-    }, { 'join' => 'user_roles', 'where' => { 'user_id' => $user } });
 
-    return $role == 1;
+    my $role = $user->obj->roles->search({ name => "Shropshire Councillor" })->count;
+    return $role;
 }
 
 =head2 open311_contact_meta_override

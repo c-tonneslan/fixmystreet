@@ -83,8 +83,7 @@ sub check_page_allowed : Private {
         }
     } elsif (
         $c->user->from_body
-        && (!$cobrand_body || $cobrand_body->id == $c->user->from_body->id)
-        && $c->user->has_body_permission_to('view_dashboard')
+        && (!$cobrand_body || $c->user->has_permission_to('view_dashboard', $cobrand_body->id))
     ) {
         $body = $c->user->from_body;
 
